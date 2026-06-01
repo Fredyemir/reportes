@@ -18,286 +18,112 @@
       --success: #22c55e;
       --error: #ef4444;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(249,115,22,0.12) 0%, transparent 60%);
+      background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(249,115,22,0.12) 0%, transparent 60%);
     }
-
     header {
       border-bottom: 1px solid var(--border);
       padding: 1.5rem 2rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
+      display: flex; align-items: center; gap: 1rem;
       background: rgba(22,25,32,0.8);
       backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
     }
-
     .logo-icon {
       width: 42px; height: 42px;
-      background: var(--accent);
-      border-radius: 10px;
+      background: var(--accent); border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
       font-size: 1.3rem;
     }
-
-    header h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
+    header h1 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
     header p { font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
-
     .badge {
       margin-left: auto;
-      background: rgba(249,115,22,0.15);
-      color: var(--accent2);
+      background: rgba(249,115,22,0.15); color: var(--accent2);
       border: 1px solid rgba(249,115,22,0.3);
-      border-radius: 20px;
-      padding: 4px 12px;
-      font-size: 0.75rem;
-      font-weight: 500;
+      border-radius: 20px; padding: 4px 12px; font-size: 0.75rem; font-weight: 500;
     }
-
     main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem;
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 2rem;
-      align-items: start;
+      max-width: 1150px; margin: 0 auto; padding: 2.5rem 1.5rem;
+      display: grid; grid-template-columns: 370px 1fr; gap: 2rem; align-items: start;
     }
-
-    @media (max-width: 768px) {
-      main { grid-template-columns: 1fr; padding: 1.5rem 1rem; }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
+    @media (max-width: 768px) { main { grid-template-columns: 1fr; padding: 1.5rem 1rem; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
     .panel-header {
-      padding: 1.2rem 1.5rem;
-      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; gap: 0.7rem;
     }
-
-    .panel-header .dot {
-      width: 8px; height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .panel-header h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-
+    .panel-header .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); }
+    .panel-header h2 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600; }
     .panel-body { padding: 1.5rem; }
-
     .field { margin-bottom: 1.1rem; }
-
-    label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 500;
-      margin-bottom: 0.4rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
+    label { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.06em; }
     input, select, textarea {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem;
-      padding: 0.65rem 0.9rem;
-      outline: none;
+      width: 100%; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; padding: 0.65rem 0.9rem; outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(249,115,22,0.15);
-    }
-
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,0.15); }
     select option { background: var(--surface2); }
-
     textarea { resize: vertical; min-height: 80px; }
-
     .btn-primary {
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 0.8rem;
-      font-family: 'Syne', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
-      letter-spacing: 0.02em;
+      width: 100%; background: var(--accent); color: #fff; border: none;
+      border-radius: 10px; padding: 0.8rem;
+      font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
     }
-
     .btn-primary:hover { background: var(--accent2); box-shadow: 0 4px 20px rgba(249,115,22,0.35); }
     .btn-primary:active { transform: scale(0.98); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-
     .btn-secondary {
-      background: var(--surface2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.7rem 1.2rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      background: var(--surface2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.7rem 1.2rem; font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
     }
-
     .btn-secondary:hover { border-color: var(--accent); background: rgba(249,115,22,0.07); }
-
     .toast {
       position: fixed; bottom: 1.5rem; right: 1.5rem;
-      padding: 0.8rem 1.2rem;
-      border-radius: 10px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      display: none;
-      z-index: 999;
+      padding: 0.8rem 1.2rem; border-radius: 10px;
+      font-size: 0.875rem; font-weight: 500; display: none; z-index: 999;
       animation: slideIn 0.3s ease;
     }
-
     .toast.success { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4); color: var(--success); display: block; }
     .toast.error { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: var(--error); display: block; }
-
     @keyframes slideIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
-
     .table-toolbar {
-      padding: 1.2rem 1.5rem;
-      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
     }
-
-    .table-toolbar h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      flex: 1;
-    }
-
-    #count-badge {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 3px 10px;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
+    .table-toolbar h2 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600; flex: 1; }
+    #count-badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; font-size: 0.75rem; color: var(--muted); }
     .table-wrap { overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     thead th {
-      padding: 0.8rem 1rem;
-      text-align: left;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 500;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      padding: 0.8rem 1rem; text-align: left;
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--border); white-space: nowrap;
     }
-
-    tbody tr {
-      border-bottom: 1px solid rgba(42,47,62,0.6);
-      transition: background 0.15s;
-    }
-
+    tbody tr { border-bottom: 1px solid rgba(42,47,62,0.6); transition: background 0.15s; }
     tbody tr:hover { background: rgba(249,115,22,0.04); }
-
-    tbody td {
-      padding: 0.85rem 1rem;
-      color: var(--text);
-      vertical-align: middle;
+    tbody td { padding: 0.85rem 1rem; color: var(--text); vertical-align: middle; }
+    .id-cell { font-family: monospace; font-size: 0.75rem; color: var(--muted); }
+    .pill {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 500; white-space: nowrap;
     }
-
-    .id-cell {
-      font-family: 'Syne', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .cat-pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      background: rgba(249,115,22,0.12);
-      color: var(--accent2);
-      border: 1px solid rgba(249,115,22,0.25);
-      white-space: nowrap;
-    }
-
-    .empty-state {
-      padding: 3rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.8rem; opacity: 0.4; }
-    .empty-state p { font-size: 0.9rem; }
-
-    .loading-row td {
-      padding: 2rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .spinner {
-      display: inline-block;
-      width: 16px; height: 16px;
-      border: 2px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      vertical-align: middle;
-      margin-right: 6px;
-    }
-
+    .pill-area { background: rgba(99,153,34,0.12); color: #97c459; border: 1px solid rgba(99,153,34,0.25); }
+    .pill-prio { background: rgba(249,115,22,0.12); color: var(--accent2); border: 1px solid rgba(249,115,22,0.25); }
+    .pill-prio.urgente { background: rgba(239,68,68,0.12); color: #f87171; border-color: rgba(239,68,68,0.3); }
+    .pill-prio.resuelto { background: rgba(34,197,94,0.12); color: #4ade80; border-color: rgba(34,197,94,0.3); }
+    .loading-row td { padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -313,7 +139,6 @@
 </header>
 
 <main>
-
   <!-- FORMULARIO -->
   <div class="panel">
     <div class="panel-header">
@@ -322,24 +147,28 @@
     </div>
     <div class="panel-body">
       <div class="field">
-        <label>Nombre / Equipo</label>
-        <input type="text" id="f-nombre" placeholder="Ej. Compresor de aire" />
+        <label>Equipo</label>
+        <input type="text" id="f-equipo" placeholder="Ej. Compresor de aire" />
       </div>
       <div class="field">
-        <label>Categoría</label>
-        <select id="f-categoria">
+        <label>Problema</label>
+        <input type="text" id="f-problema" placeholder="Ej. No enciende" />
+      </div>
+      <div class="field">
+        <label>Área</label>
+        <select id="f-area">
           <option value="">— Seleccionar —</option>
-          <option>Eléctrico</option>
-          <option>Mecánico</option>
-          <option>Hidráulico</option>
-          <option>Electrónico</option>
-          <option>Infraestructura</option>
+          <option>Taller</option>
+          <option>Laboratorio</option>
+          <option>Oficina</option>
+          <option>Aula</option>
+          <option>Patio</option>
           <option>Otro</option>
         </select>
       </div>
       <div class="field">
-        <label>Estado / Dato</label>
-        <select id="f-dato">
+        <label>Prioridad</label>
+        <select id="f-prioridad">
           <option value="">— Seleccionar —</option>
           <option>Pendiente</option>
           <option>En proceso</option>
@@ -362,39 +191,35 @@
     <div class="table-toolbar">
       <h2>Registros almacenados</h2>
       <span id="count-badge">— registros</span>
-      <button class="btn-secondary" onclick="cargarDatos()">
-        ↻ Actualizar
-      </button>
+      <button class="btn-secondary" onclick="cargarDatos()">↻ Actualizar</button>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>ID</th>
-            <th>Nombre / Equipo</th>
-            <th>Categoría</th>
-            <th>Estado</th>
+            <th>Equipo</th>
+            <th>Problema</th>
+            <th>Área</th>
+            <th>Prioridad</th>
             <th>Observaciones</th>
             <th>Fecha</th>
           </tr>
         </thead>
         <tbody id="tabla-body">
-          <tr class="loading-row">
-            <td colspan="6"><span class="spinner"></span> Cargando datos…</td>
-          </tr>
+          <tr class="loading-row"><td colspan="7"><span class="spinner"></span> Cargando datos…</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-
 </main>
 
 <div class="toast" id="toast"></div>
 
 <script>
-  const URL  = 'https://yzmldixmzeastuvooqxh.supabase.co/rest/v1/reportes_mantenimiento';
-  const KEY  = 'sb_publishable_seKf7Njzf6cFlnkVmzprcw_Wm9_Qe64';
-  const HDR  = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+  const URL = 'https://yzmldixmzeastuvooqxh.supabase.co/rest/v1/reportes_mantenimiento';
+  const KEY = 'sb_publishable_seKf7Njzf6cFlnkVmzprcw_Wm9_Qe64';
+  const HDR = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
 
   function toast(msg, tipo) {
     const t = document.getElementById('toast');
@@ -403,58 +228,65 @@
     setTimeout(() => t.className = 'toast', 3000);
   }
 
+  function prioPill(p) {
+    if (!p) return '—';
+    const cls = p.toLowerCase() === 'urgente' ? 'urgente' : p.toLowerCase() === 'resuelto' ? 'resuelto' : '';
+    return `<span class="pill pill-prio ${cls}">${p}</span>`;
+  }
+
   async function cargarDatos() {
     const tbody = document.getElementById('tabla-body');
-    tbody.innerHTML = '<tr class="loading-row"><td colspan="6"><span class="spinner"></span> Cargando…</td></tr>';
+    tbody.innerHTML = '<tr class="loading-row"><td colspan="7"><span class="spinner"></span> Cargando…</td></tr>';
     try {
       const r = await fetch(URL + '?select=*&order=id.desc', { headers: HDR });
       const data = await r.json();
       document.getElementById('count-badge').textContent = data.length + ' registro' + (data.length !== 1 ? 's' : '');
       if (!data.length) {
-        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="icon">📋</div><p>Sin registros aún. ¡Agrega el primero!</p></div></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="padding:2rem;text-align:center;color:var(--muted)">Sin registros aún. ¡Agrega el primero!</td></tr>';
         return;
       }
       tbody.innerHTML = data.map(r => `
         <tr>
           <td class="id-cell">#${r.id}</td>
-          <td>${r.nombre ?? '—'}</td>
-          <td><span class="cat-pill">${r.categoria ?? '—'}</span></td>
-          <td>${r.dato ?? '—'}</td>
-          <td style="max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${r.observaciones ?? ''}">${r.observaciones ?? '—'}</td>
+          <td>${r.equipo ?? '—'}</td>
+          <td>${r.problema ?? '—'}</td>
+          <td>${r.area ? `<span class="pill pill-area">${r.area}</span>` : '—'}</td>
+          <td>${prioPill(r.prioridad)}</td>
+          <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${r.observaciones ?? ''}">${r.observaciones ?? '—'}</td>
           <td style="color:var(--muted);white-space:nowrap;font-size:0.78rem">${r.fecha_registro ? new Date(r.fecha_registro).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'}) : '—'}</td>
         </tr>`).join('');
     } catch(e) {
-      tbody.innerHTML = '<tr class="loading-row"><td colspan="6">❌ Error al conectar con la base de datos.</td></tr>';
+      tbody.innerHTML = '<tr class="loading-row"><td colspan="7">❌ Error al conectar.</td></tr>';
       toast('Error de conexión', 'error');
     }
   }
 
   async function guardar() {
-    const nombre = document.getElementById('f-nombre').value.trim();
-    const categoria = document.getElementById('f-categoria').value;
-    const dato = document.getElementById('f-dato').value;
-    const obs = document.getElementById('f-obs').value.trim();
+    const equipo    = document.getElementById('f-equipo').value.trim();
+    const problema  = document.getElementById('f-problema').value.trim();
+    const area      = document.getElementById('f-area').value;
+    const prioridad = document.getElementById('f-prioridad').value;
+    const obs       = document.getElementById('f-obs').value.trim();
 
-    if (!nombre || !categoria || !dato) { toast('⚠ Completa los campos obligatorios', 'error'); return; }
+    if (!equipo || !problema || !area || !prioridad) {
+      toast('⚠ Completa todos los campos obligatorios', 'error'); return;
+    }
 
     const btn = document.getElementById('btn-guardar');
     btn.disabled = true; btn.textContent = 'Guardando…';
 
     try {
       const r = await fetch(URL, {
-        method: 'POST',
-        headers: HDR,
-        body: JSON.stringify({ nombre, categoria, dato, observaciones: obs })
+        method: 'POST', headers: HDR,
+        body: JSON.stringify({ equipo, problema, area, prioridad, observaciones: obs })
       });
-      if (!r.ok) throw new Error();
+      if (!r.ok) { const err = await r.json(); throw new Error(JSON.stringify(err)); }
       toast('✓ Reporte guardado correctamente', 'success');
-      document.getElementById('f-nombre').value = '';
-      document.getElementById('f-categoria').value = '';
-      document.getElementById('f-dato').value = '';
-      document.getElementById('f-obs').value = '';
+      ['f-equipo','f-problema','f-area','f-prioridad','f-obs'].forEach(id => document.getElementById(id).value = '');
       cargarDatos();
     } catch(e) {
-      toast('Error al guardar. Revisa la tabla en Supabase.', 'error');
+      console.error(e);
+      toast('Error al guardar: ' + e.message, 'error');
     } finally {
       btn.disabled = false; btn.textContent = '＋ Guardar Reporte';
     }
